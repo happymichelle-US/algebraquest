@@ -20,6 +20,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
   const [showExplainer, setShowExplainer] = useState(false)
   const [revealed, setRevealed]     = useState(false)
   const [prevKey, setPrevKey]       = useState(null)
+  const [answered, setAnswered]     = useState(0)
 
   const tier = session?.tier || 1
 
@@ -55,6 +56,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
 
     if (correct) {
       setFeedback('correct')
+      setAnswered(n => n + 1)
       setTimeout(() => { recordAnswer(true, showHint > 0); nextProblem() }, 1300)
     } else if (!isRetry) {
       setFeedback('retry')
@@ -62,6 +64,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
     } else {
       setFeedback('reveal')
       setRevealed(true)
+      setAnswered(n => n + 1)
       setTimeout(() => { recordAnswer(false, showHint > 0); nextProblem() }, 3000)
     }
   }
@@ -72,7 +75,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
     useHint()
   }
 
-  const progress = (session.attempts / session.total) * 100
+  const progress = (answered / session.total) * 100
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-900 to-indigo-950">
@@ -85,7 +88,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
           <div className="bg-slate-700 rounded-full h-3 overflow-hidden">
             <div className="bg-indigo-500 h-3 rounded-full transition-all duration-500" style={{width:`${progress}%`}}/>
           </div>
-          <div className="text-xs text-center text-slate-500 mt-0.5">{session.attempts} / {session.total} problems</div>
+          <div className="text-xs text-center text-slate-500 mt-0.5">{answered} / {session.total} problems</div>
         </div>
         <button onClick={pauseSession} aria-label={session.paused?'Resume':'Pause'}
           className="text-slate-400 hover:text-indigo-300 text-lg px-1 transition-colors">

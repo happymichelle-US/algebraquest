@@ -21,6 +21,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
   const [revealed, setRevealed]     = useState(false)
   const [prevKey, setPrevKey]       = useState(null)
   const [answered, setAnswered]     = useState(0)
+  const [localCorrect, setLocalCorrect] = useState(0)
 
   const tier = session?.tier || 1
 
@@ -57,6 +58,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
     if (correct) {
       setFeedback('correct')
       setAnswered(n => n + 1)
+      setLocalCorrect(n => n + 1)
       setTimeout(() => { recordAnswer(true, showHint > 0); nextProblem() }, 1300)
     } else if (!isRetry) {
       setFeedback('retry')
@@ -114,7 +116,7 @@ export default function PracticeSession({ topicId, grade, onComplete, onExit }) 
       <div className="flex-1 flex flex-col items-center justify-center px-4 gap-4 py-4">
         {/* Tier */}
         <div className="text-xs font-semibold text-indigo-400 uppercase tracking-widest">
-          {TIER_LABELS[tier]} · ✅ {session.correct} correct
+          {TIER_LABELS[tier]} · ✅ {localCorrect} correct
         </div>
 
         {/* Problem card */}
